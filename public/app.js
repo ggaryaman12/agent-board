@@ -260,7 +260,7 @@
       if ((frames++ & 7) === 0) { updateCard(); }
     }
   }
-  document.addEventListener('visibilitychange', () => { last = performance.now(); if (document.hidden) { closeStream(); } else { openStream(); } });
+  document.addEventListener('visibilitychange', () => { last = performance.now(); if (document.hidden) { closeStream(); stopDemo(); } else { resume(); } });
 
   // ---------- panel, card, toast, feed ----------
   const rows = new Map();
@@ -285,7 +285,7 @@
     const counts = $('counts'), n = st => s.tasks.filter(t => t.status === st).length;
     if (!counts.children.length) { ['To do', 'Doing', 'Review', 'Done'].forEach(l => { const d = document.createElement('div'), b = document.createElement('strong'), sp = document.createElement('span'); sp.textContent = l; d.append(b, sp); counts.append(d); }); }
     ['todo', 'doing', 'review', 'done'].forEach((st, i) => { counts.children[i].firstChild.textContent = n(st); });
-    $('status').textContent = `live · ${s.agents.filter(a => a.state === 'working').length} working · ${s.agents.length} agents`;
+    $('status').textContent = `${mode === 'demo' ? 'demo (simulated)' : 'live'} · ${s.agents.filter(a => a.state === 'working').length} working · ${s.agents.length} agents`;
   }
 
   function addFeed(agent, text) {
@@ -329,7 +329,8 @@
     card.style.left = `${left}px`; card.style.top = `${top}px`; card.classList.add('show');
   }
 
-  // ---------- data stream: SSE with polling fallback and backoff ----------
+  // ---------- data: server stream (SSE, polling fallback, backoff) or the in-browser demo ----------
+  let mode = 'live', demo = null, demoTimer = 0;
   let es = null, retryMs = 1000, retryTimer = 0, firstState = true;
   function onState(s) {
     const ids = s.agents.map(a => a.id).join(',');
@@ -350,13 +351,40 @@
   function closeStream() { if (es) { es.close(); es = null; } clearTimeout(retryTimer); }
   function openStream() {
     closeStream(); if (document.hidden || typeof EventSource === 'undefined') { return; }
-    es = new EventSource('/api/events');
+    es = new EventSource('api/events');
     es.onmessage = e => { retryMs = 1000; try { onState(JSON.parse(e.data)); } catch (err) { /* bad frame: ignore */ } };
     es.onerror = () => {
       closeStream(); $('status').textContent = 'reconnecting…';
-      fetch('/api/state', { cache: 'no-store' }).then(r => r.json()).then(onState).catch(() => {});      // keep the page fresh while the stream is down
+      fetch('api/state', { cache: 'no-store' }).then(r => r.json()).then(onState).catch(() => {});      // keep the page fresh while the stream is down
       retryTimer = setTimeout(openStream, retryMs); retryMs = Math.min(30000, retryMs * 2);
     };
+  }
+
+  // Browser-only demo: the same simulated agents as the server's demo adapter (public/demo-core.js), no server needed.
+  const DEMO_POLL_MS = 1500;
+  function startDemo(n, scale) {
+    closeStream(); stopDemo(); mode = 'demo'; demo = DemoCore.createDemo(n, { scale });
+    $('hint').textContent = 'Simulated agents (no server). Add ?demo=50 to change the count · drag to move · scroll or pinch to zoom';
+    demoTick(); demoTimer = setInterval(demoTick, DEMO_POLL_MS);
+  }
+  function demoTick() { onState(demo.poll(Date.now())); }
+  function stopDemo() { clearInterval(demoTimer); demoTimer = 0; }
+  function resume() { if (mode === 'demo') { if (!demoTimer) { demoTick(); demoTimer = setInterval(demoTick, DEMO_POLL_MS); } } else { openStream(); } }
+
+  // ?demo=N forces the demo. Otherwise ask the server; if there is none (static hosting such as GitHub Pages) fall back to the demo.
+  async function boot() {
+    const params = new URLSearchParams(location.search);
+    if (params.has('demo')) {
+      const speed = Math.min(4, Math.max(0.25, Number(params.get('speed')) || 1));
+      startDemo(DemoCore.clampCount(params.get('demo') || DemoCore.DEFAULT_AGENTS), speed); return;
+    }
+    try {
+      const r = await fetch('api/state', { cache: 'no-store' });
+      if (r.status === 403) { $('status').textContent = 'access key needed: open the link with ?key=…'; return; }
+      const s = r.ok ? await r.json() : null;
+      if (!s || !Array.isArray(s.agents) || !s.agents.length) { throw new Error('no board server here'); }
+      onState(s); openStream();
+    } catch (e) { startDemo(DemoCore.DEFAULT_AGENTS, 1); }
   }
 
   // ---------- buttons ----------
@@ -368,6 +396,6 @@
   window.addEventListener('resize', resize);
   const q = new URLSearchParams(location.search); if (['day', 'night'].includes(q.get('theme'))) { themeMode = q.get('theme'); }
   if (q.get('theme') === 'night') { nightMix = 1; }
-  themeIcon(); resize(); requestAnimationFrame(frame); openStream();
+  themeIcon(); resize(); requestAnimationFrame(frame); boot();
   window.__board = { get sim() { return sim; }, cam, fit: fitCamera, setView(zoom, x, y) { cam.zoom = zoom; cam.x = x; cam.y = y; updateMatrix(); }, get world() { return world; } };     // handy for debugging and demos
 }());
