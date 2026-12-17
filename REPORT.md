@@ -1,8 +1,10 @@
+https://ggaryaman12.github.io/agent-board/
+
 DONE
 
 # Report: Agent Board open-source build
 
-Status: ready for owner and Claude review. Local git repository only: no remote, nothing pushed or published.
+Status: first build was reviewed locally; the repository is now public at https://github.com/ggaryaman12/agent-board (see the Pages section below).
 The running board in the original folder was not touched (only read); its port was never used by this work.
 
 ## What was done
@@ -81,3 +83,16 @@ node server.js --lan          # share on Wi-Fi; node server.js key  prints the k
  files:       40
 co-author lines in commit messages: 0; tracked key/config files: none
 ```
+
+## GitHub Pages demo (second task)
+
+Live: https://ggaryaman12.github.io/agent-board/ (try `?demo=50&theme=night`)
+
+* `public/demo-core.js` (new, works in Node and the browser) now holds the demo simulation. `adapters/demo.js`, `server.js --demo` and the browser use it, so there is one implementation (a test asserts the adapter function is the same object and that server and browser describe the same agents).
+* `public/app.js`: `?demo=N` (1 to 200, optional `&speed=`) forces browser demo mode. Without it the page asks `api/state`; if there is no server there (404, non-JSON, network error) it switches to the demo. A 403 (missing access key) does not fall back, it tells you a key is needed. A server that was reachable once is never replaced by the demo.
+* `public/index.html` and `app.js` use relative paths so the site works under `/agent-board/`; a test guards this.
+* `.github/workflows/pages.yml`: on push to `main`, runs `npm test`, then deploys `public/` with the official Pages actions. Pages was switched to "GitHub Actions" source through the API. First run: both jobs green.
+* Verified in headless Chrome: static hosting under a sub-path, `?demo=50`, the real server (still "live"), and the deployed site; no console errors in any of them. Tests: 36 passing.
+* Commits are authored as "Agent Board contributors <noreply@example.invalid>", one-line messages, no co-author lines. Scan of the changed files: only hit is the owner's public GitHub handle in the Pages URL.
+* Not mine, left alone: the working tree has an uncommitted deletion of `docs/media/office-8-day.png`, which the README still references. Restore it (`git checkout docs/media/office-8-day.png`) or remove the README column before committing that deletion.
+* The workflow prints a notice that Node 20 based actions are being forced to Node 24; harmless for now.
