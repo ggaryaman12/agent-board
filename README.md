@@ -41,6 +41,8 @@ Full clip: [docs/media/real-setup.mp4](docs/media/real-setup.mp4)
 
 ## Quick start
 
+**No install:** open the [live demo](https://ggaryaman12.github.io/agent-board/) (simulated agents running entirely in your browser). Add `?demo=50` for 50 agents, `&speed=2` for twice the activity, `&theme=night` for night mode.
+
 Needs Node.js 18 or newer. No `npm install` step: there are no dependencies.
 
 ```sh
@@ -66,6 +68,8 @@ Options:
 | `--lan` | also listen on your network (see Security) |
 | `--demo <n>` | show `n` simulated agents, ignoring the config |
 | `node server.js key` | print the access key |
+
+The page also runs without any server (GitHub Pages, any static host): if `/api/state` is not reachable it switches to a browser-only demo, and `?demo=N` forces it. It uses the same simulation code as the `demo` adapter (`public/demo-core.js`). A GitHub Actions workflow publishes `public/` to Pages on every push to `main`.
 
 ## Configuration
 
