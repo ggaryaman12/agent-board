@@ -2,9 +2,20 @@
 <p align="center"><b>An animated isometric office for your AI coding agents.</b><br>
 They walk to their desks when they work, wander when they are free, and fall asleep on the sofa when their usage limit runs out.</p>
 
+<p align="center">
+<a href="https://github.com/ggaryaman12/agent-board/stargazers"><img src="https://img.shields.io/github/stars/ggaryaman12/agent-board?style=flat&color=yellow" alt="Stars"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT"></a>
+<img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="Zero dependencies">
+<img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Kiro-8a63d2" alt="Works with Claude Code, Codex, Kiro">
+<a href="https://github.com/ggaryaman12/agent-board/issues?q=is%3Aopen+label%3A%22good+first+issue%22"><img src="https://img.shields.io/github/issues/ggaryaman12/agent-board/good%20first%20issue?color=7057ff&label=good%20first%20issues" alt="Good first issues"></a>
+</p>
+
 <p align="center"><img src="docs/media/demo.gif" alt="Agents working, walking and pushing code in an isometric office" width="860"></p>
 
 <p align="center">Zero dependencies · one canvas · runs on a phone · 2 or 50 agents · MIT</p>
+
+
+<p align="center"><b>If your agents made you smile, give the repo a ⭐ so other people running agent teams can find it.</b></p>
 
 ## In real use
 
