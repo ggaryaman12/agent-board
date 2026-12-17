@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dfe3e6">
+<title>Agent Board</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Isometric office where your AI agents work, walk around and sleep" role="img"></canvas>
+<div class="hud" id="title"><h1 id="boardTitle">Agent Board</h1><p id="status">connecting…</p></div>
+<div class="hud" id="tools">
+  <button id="fit" type="button" title="Fit to screen" aria-label="Fit to screen">⌖</button>
+  <button id="theme" type="button" title="Day / night" aria-label="Day or night">☀</button>
+  <button id="panelBtn" type="button" title="Team list" aria-label="Show team list">☰</button>
+</div>
+<aside class="hud" id="side" aria-label="Team and activity">
+  <section><h2>Team</h2><div id="agents"></div></section>
+  <section><h2>Tasks</h2><div class="counts" id="counts"></div></section>
+  <section class="grow"><h2>Activity</h2><ul id="feed"></ul></section>
+</aside>
+<div class="hud" id="toast" role="status" aria-live="polite"></div>
+<div class="hud" id="card" role="tooltip"></div>
+<div class="hud" id="hint">Drag to move · scroll or pinch to zoom · hover or tap an agent</div>
+<script src="/layout.js"></script>
+<script src="/sprites.js"></script>
+<script src="/furniture.js"></script>
+<script src="/sim.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
