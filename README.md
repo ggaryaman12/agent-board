@@ -4,6 +4,7 @@ They walk to their desks when they work, wander when they are free, and fall asl
 
 <p align="center">
 <a href="https://github.com/ggaryaman12/agent-board/stargazers"><img src="https://img.shields.io/github/stars/ggaryaman12/agent-board?style=flat&color=yellow" alt="Stars"></a>
+<a href="https://www.npmjs.com/package/ai-agent-office"><img src="https://img.shields.io/npm/v/ai-agent-office?color=cb3837" alt="npm"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT"></a>
 <img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="Zero dependencies">
 <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Kiro-8a63d2" alt="Works with Claude Code, Codex, Kiro">
