@@ -9,6 +9,7 @@ const { StateStore } = require('./lib/state');
 const { createHandler } = require('./lib/http');
 const sec = require('./lib/security');
 const adapters = require('./adapters');
+const DemoCore = require('./public/demo-core.js');
 
 const KEY_FILE = path.join(__dirname, '.board-key');
 
@@ -39,8 +40,8 @@ const HELP = `Agent Board
   node server.js key  print the access key (for opening the board from your phone)`;
 
 function demoConfig(n) {
-  const kinds = ['human', 'ghost', 'robot'];
-  return parseConfig({ board: { title: `Demo office · ${n} agents` }, agents: Array.from({ length: n }, (_, i) => ({ name: `Agent ${i + 1}`, kind: kinds[i % 3], adapter: 'demo', options: { seed: i } })) }, adapters.names());
+  const agents = DemoCore.demoAgents(n).map(a => ({ name: a.name, kind: a.kind, color: a.color, adapter: 'demo', options: { seed: a.seed } }));
+  return parseConfig({ board: { title: `Demo office · ${agents.length} agents` }, agents }, adapters.names());
 }
 
 function resolveConfig(opts) {
