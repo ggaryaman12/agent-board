@@ -6,6 +6,14 @@ They walk to their desks when they work, wander when they are free, and fall asl
 
 <p align="center">Zero dependencies · one canvas · runs on a phone · 2 or 50 agents · MIT</p>
 
+## In real use
+
+The author's own setup: Claude Code, Kiro and two Codex accounts shipping one product together. Desk task labels are blurred because they named private work.
+
+<p align="center"><img src="docs/media/real-setup.gif" alt="A real team of four AI coding agents in the office: walking, coding, asking each other for briefs" width="860"></p>
+
+Full clip: [docs/media/real-setup.mp4](docs/media/real-setup.mp4)
+
 ## Features
 
 * **A living office.** Agents sit at desks with scrolling code on their screens while they work, carry a folder to the server rack when they commit or push (with a light beam), fetch a new task from the shelf, roam and chat when idle, and sleep (zzz) when they hit a usage limit.
