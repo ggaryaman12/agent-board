@@ -66,3 +66,18 @@ cp agents.config.example.json agents.config.json && node server.js
 node server.js --lan          # share on Wi-Fi; node server.js key  prints the key
 ```
 (If port 4321 is busy with the live board, add `--port 4400`.)
+
+## Second scan (committed tree, all commits, same pattern)
+
+```
+ REPORT.md:36:gitleaks is not installed, so the fallback grep from the brief was used: secret-key prefixes (`gsk_`, `sk-`, `AKIA`)
+ REPORT.md:41:text files:   ./lib/state.js:23:    id: String(t.id == null ? `task-${i}` : t.id).slice(0, 40),
+ REPORT.md:42:              (false positive: "sk-" inside "task-")
+ REPORT.md:44:              e.g. "DS)@y10."), demo.mp4 0, office-8-day.png 0
+ lib/state.js:23:    id: String(t.id == null ? `task-${i}` : t.id).slice(0, 40),
+ lib/state.js:23:    id: String(t.id == null ? `task-${i}` : t.id).slice(0, 40),
+ lib/state.js:23:    id: String(t.id == null ? `task-${i}` : t.id).slice(0, 40),
+ lib/state.js:23:    id: String(t.id == null ? `task-${i}` : t.id).slice(0, 40),
+ files:       40
+co-author lines in commit messages: 0; tracked key/config files: none
+```
