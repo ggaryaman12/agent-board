@@ -1,11 +1,12 @@
 {
-  "name": "agent-board",
+  "name": "ai-agent-office",
   "version": "0.1.0",
   "description": "An animated isometric office that shows your AI coding agents at work. Zero dependencies.",
   "license": "MIT",
   "type": "commonjs",
   "main": "server.js",
   "bin": {
+    "ai-agent-office": "server.js",
     "agent-board": "server.js"
   },
   "files": [

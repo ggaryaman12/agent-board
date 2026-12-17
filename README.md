@@ -43,10 +43,16 @@ Full clip: [docs/media/real-setup.mp4](docs/media/real-setup.mp4)
 
 **No install:** open the [live demo](https://ggaryaman12.github.io/agent-board/) (simulated agents running entirely in your browser). Add `?demo=50` for 50 agents, `&speed=2` for twice the activity, `&theme=night` for night mode.
 
-Needs Node.js 18 or newer. No `npm install` step: there are no dependencies.
+Needs Node.js 18 or newer. No dependencies.
 
 ```sh
-git clone <this repository> agent-board && cd agent-board
+npx ai-agent-office --demo 12      # 12 simulated agents: http://127.0.0.1:4321
+```
+
+Or from source:
+
+```sh
+git clone https://github.com/ggaryaman12/agent-board && cd agent-board
 npm run demo                 # 8 simulated agents, no setup: http://127.0.0.1:4321
 ```
 
@@ -54,8 +60,7 @@ With your own agents:
 
 ```sh
 cp agents.config.example.json agents.config.json   # edit names / colours / adapters
-node server.js                                      # then open http://127.0.0.1:4321
-# npx agent-board                                   # once the package is published to npm
+npx ai-agent-office                                 # reads ./agents.config.json, then open http://127.0.0.1:4321
 ```
 
 Options:
