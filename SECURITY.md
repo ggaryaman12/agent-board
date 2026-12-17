@@ -8,3 +8,10 @@
 * Adapters read local files and the process list. They only report short status text; nothing is sent to any third party.
 
 Found a vulnerability? Please report it privately to the maintainers rather than in a public issue.
+
+## Do not put it behind a reverse proxy on the same machine
+
+Requests from the same machine (loopback) never need the key. A reverse proxy (nginx, Caddy, a tunnel) running on the
+same machine makes every outside request look local, so the key would be skipped. Use `--lan` and the key instead, or
+run the proxy with its own authentication. Never expose the board to the public internet: it shows what your agents
+are working on.
