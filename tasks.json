@@ -1,0 +1,11 @@
+{
+  "tasks": [
+    { "id": "t1", "title": "Refactor auth module", "agent": "Claude", "status": "doing" },
+    { "id": "t2", "title": "Write migration for users table", "agent": "Kiro", "status": "doing" },
+    { "id": "t3", "title": "Fix flaky checkout test", "agent": "Codex", "status": "review" },
+    { "id": "t4", "title": "Add dark mode toggle", "agent": "Custom bot", "status": "todo" },
+    { "id": "t5", "title": "Update README screenshots", "agent": "Claude", "status": "todo" },
+    { "id": "t6", "title": "Upgrade dependencies", "agent": "Codex", "status": "done" },
+    { "id": "t7", "title": "Set up CI cache", "agent": "Kiro", "status": "done" }
+  ]
+}

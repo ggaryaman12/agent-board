@@ -1,0 +1,10 @@
+{
+  "board": { "title": "Agent Office", "pollIntervalMs": 2000 },
+  "agents": [
+    { "name": "Claude", "kind": "human", "color": "#d97757", "adapter": "claude-code" },
+    { "name": "Kiro", "kind": "ghost", "color": "#7c6cf2", "adapter": "kiro-cli" },
+    { "name": "Codex", "kind": "robot", "color": "#14b8a6", "adapter": "codex-cli" },
+    { "name": "Custom bot", "kind": "robot", "color": "#f59e0b", "adapter": "generic",
+      "options": { "ttlSec": 120 } }
+  ]
+}

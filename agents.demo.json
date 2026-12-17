@@ -1,0 +1,13 @@
+{
+  "board": { "title": "Agent Office · demo", "pollIntervalMs": 1500 },
+  "agents": [
+    { "name": "Ada", "kind": "human", "color": "#d97757", "adapter": "demo", "options": { "seed": 1, "scale": 2 } },
+    { "name": "Linus", "kind": "ghost", "color": "#7c6cf2", "adapter": "demo", "options": { "seed": 2, "scale": 2 } },
+    { "name": "Grace", "kind": "robot", "color": "#14b8a6", "adapter": "demo", "options": { "seed": 3, "scale": 2 } },
+    { "name": "Alan", "kind": "human", "color": "#f59e0b", "adapter": "demo", "options": { "seed": 4, "scale": 2 } },
+    { "name": "Hedy", "kind": "ghost", "color": "#ec4899", "adapter": "demo", "options": { "seed": 5, "scale": 2 } },
+    { "name": "Ken", "kind": "robot", "color": "#3b82f6", "adapter": "demo", "options": { "seed": 6, "scale": 2 } },
+    { "name": "Barbara", "kind": "human", "color": "#84cc16", "adapter": "demo", "options": { "seed": 7, "scale": 2 } },
+    { "name": "Dennis", "kind": "robot", "color": "#ef4444", "adapter": "demo", "options": { "seed": 8, "scale": 2 } }
+  ]
+}

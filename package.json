@@ -1,0 +1,39 @@
+{
+  "name": "agent-board",
+  "version": "0.1.0",
+  "description": "An animated isometric office that shows your AI coding agents at work. Zero dependencies.",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "server.js",
+  "bin": {
+    "agent-board": "server.js"
+  },
+  "files": [
+    "server.js",
+    "lib",
+    "adapters",
+    "public",
+    "agents.config.example.json",
+    "tasks.json",
+    "README.md",
+    "LICENSE",
+    "agents.demo.json"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "demo": "node server.js --config agents.demo.json"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "dashboard",
+    "isometric",
+    "claude-code",
+    "codex",
+    "kiro"
+  ]
+}
