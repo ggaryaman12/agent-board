@@ -1,0 +1,127 @@
+<h1 align="center">Agent Board</h1>
+<p align="center"><b>An animated isometric office for your AI coding agents.</b><br>
+They walk to their desks when they work, wander when they are free, and fall asleep on the sofa when their usage limit runs out.</p>
+
+<p align="center"><img src="docs/media/demo.gif" alt="Agents working, walking and pushing code in an isometric office" width="860"></p>
+
+<p align="center">Zero dependencies · one canvas · runs on a phone · 2 or 50 agents · MIT</p>
+
+## Features
+
+* **A living office.** Agents sit at desks with scrolling code on their screens while they work, carry a folder to the server rack when they commit or push (with a light beam), fetch a new task from the shelf, roam and chat when idle, and sleep (zzz) when they hit a usage limit.
+* **Hover card.** Hover (or tap) an agent to see what it is doing and how much of its **5-hour** and **weekly** limit is left, with reset times.
+* **Scales.** The office is laid out procedurally from `agents.config.json`: 2 agents get a cosy room, 50 get a full floor with more desks, sofas and server racks. Tested at 3, 12 and 50 agents.
+* **Pluggable adapters.** Claude Code, Kiro CLI, Codex CLI, plus a generic JSON-file / HTTP-push adapter so *anything* can report status. One small file per adapter: [docs/ADAPTERS.md](docs/ADAPTERS.md).
+* **Fast.** One `requestAnimationFrame` loop, pauses when the tab is hidden, pre-rendered sprites and static layers, no allocation in the frame loop (heap stays flat), culling of off-screen items. The server only polls while someone is watching, caches results, and pushes changes over SSE (with polling fallback and exponential backoff).
+* **Pretty.** Pixel-art characters (human, ghost, robot), eased movement, typing particles, day/night mode (auto by local time), pan / zoom / pinch.
+* **Private by default.** Local only; LAN sharing is opt-in and protected by a random key.
+
+| 50 agents, night mode | 8 agents, day |
+| --- | --- |
+| <img src="docs/media/office-50-night.png" width="420"> | <img src="docs/media/office-8-day.png" width="420"> |
+
+## Quick start
+
+Needs Node.js 18 or newer. No `npm install` step: there are no dependencies.
+
+```sh
+git clone <this repository> agent-board && cd agent-board
+npm run demo                 # 8 simulated agents, no setup: http://127.0.0.1:4321
+```
+
+With your own agents:
+
+```sh
+cp agents.config.example.json agents.config.json   # edit names / colours / adapters
+node server.js                                      # then open http://127.0.0.1:4321
+# npx agent-board                                   # once the package is published to npm
+```
+
+Options:
+
+| flag | meaning |
+| --- | --- |
+| `--config <file>` | agents file (default `./agents.config.json`, else the bundled example) |
+| `--tasks <file>` | tasks file (default `./tasks.json`) |
+| `--port <n>` | port (default 4321) |
+| `--lan` | also listen on your network (see Security) |
+| `--demo <n>` | show `n` simulated agents, ignoring the config |
+| `node server.js key` | print the access key |
+
+## Configuration
+
+`agents.config.json`:
+
+```json
+{
+  "board": { "title": "Agent Office", "pollIntervalMs": 2000 },
+  "agents": [
+    { "name": "Claude", "kind": "human", "color": "#d97757", "adapter": "claude-code" },
+    { "name": "Kiro",   "kind": "ghost", "color": "#7c6cf2", "adapter": "kiro-cli" },
+    { "name": "Codex",  "kind": "robot", "color": "#14b8a6", "adapter": "codex-cli",
+      "options": { "codexHome": "~/.codex-second-account" } },
+    { "name": "Custom bot", "kind": "robot", "color": "#f59e0b", "adapter": "generic" }
+  ]
+}
+```
+
+| field | values |
+| --- | --- |
+| `name` | 1 to 32 characters (also gives the agent id: `"Custom bot"` → `custom-bot`) |
+| `kind` | `human`, `ghost` or `robot` (the look of the character) |
+| `color` | `#rrggbb`: shirt, desk panel and effects |
+| `adapter` | `claude-code`, `kiro-cli`, `codex-cli`, `generic`, `demo` |
+| `options` | adapter specific, see below |
+| `board.pollIntervalMs` | 500 to 60000, default 2000 |
+
+`tasks.json` is an optional task board (To do / Doing / Review / Done). Folders on the shelf, the counts, and a flying folder when a task moves all come from it. A `doing` task is not required to show what an agent is working on; adapters report that themselves.
+
+```json
+{ "tasks": [ { "id": "t1", "title": "Refactor auth module", "agent": "Claude", "status": "doing" } ] }
+```
+
+## Adapters
+
+| adapter | how it knows | limits on the hover card |
+| --- | --- | --- |
+| `claude-code` | newest transcript in `~/.claude/projects` was written to in the last 45 s; shows the last tool call; spots `git commit` / `git push` | not available locally |
+| `kiro-cli` | a `kiro-cli` process is using CPU | not available locally |
+| `codex-cli` | newest session log in `~/.codex/sessions`; reads 5-hour and weekly usage; sleeps at 100% | yes |
+| `generic` | `POST /api/agents/<id>/status` or a JSON status file | whatever you send |
+| `demo` | made up | made up |
+
+Report status from any script:
+
+```sh
+curl -X POST http://127.0.0.1:4321/api/agents/custom-bot/status \
+  -H 'Content-Type: application/json' \
+  -d '{"state":"working","task":"Refactor auth module"}'
+```
+
+Writing your own adapter takes one file: see **[docs/ADAPTERS.md](docs/ADAPTERS.md)**.
+
+## Security notes
+
+* Binds to `127.0.0.1` by default. `--lan` listens on all interfaces; other devices then need a random 192-bit key, generated at first start and stored in `.board-key` (git-ignored, mode 600). Open `http://<your-machine>:4321/?key=<key>` once on your phone (`node server.js key` shows it). The server log never prints more than the first and last 4 characters.
+* Plain HTTP: use a VPN or an HTTPS tunnel on untrusted networks. Never expose it to the internet.
+* Strict CSP, `Host` allow-list (DNS-rebinding protection), same-origin and size/rate limits on pushes.
+* Adapters read local files and the process list and only report short status text. Nothing leaves your machine.
+
+More in [SECURITY.md](SECURITY.md).
+
+## Roadmap
+
+* More adapters (Gemini CLI, Aider, Cursor, OpenCode, GitHub Actions runs)
+* Click an agent to open its terminal / session
+* Rooms and teams (group agents by project), custom floor plans
+* Sound effects and more animations (meetings, whiteboard, pizza on release day)
+* Tilemap editor and community skins for characters
+* Optional HTTPS and per-device keys
+
+## Development
+
+```sh
+npm test      # unit tests for config, adapters, layout, security and the HTTP server
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Licensed under the [MIT License](LICENSE).
