@@ -34,6 +34,19 @@
     "isometric",
     "claude-code",
     "codex",
-    "kiro"
-  ]
+    "kiro",
+    "coding-agents",
+    "multi-agent",
+    "monitoring",
+    "visualization",
+    "pixel-art"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ggaryaman12/agent-board.git"
+  },
+  "homepage": "https://ggaryaman12.github.io/agent-board/",
+  "bugs": {
+    "url": "https://github.com/ggaryaman12/agent-board/issues"
+  }
 }
