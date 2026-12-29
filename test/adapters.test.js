@@ -11,7 +11,7 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'board-test-'));
 const write = (file, text) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, text); };
 
 test('registry has the documented adapters, each with id and poll()', () => {
-  assert.deepStrictEqual(names().sort(), ['claude-code', 'codex-cli', 'demo', 'generic', 'kiro-cli']);
+  assert.deepStrictEqual(names().sort(), ['claude-code', 'codex-cli', 'demo', 'gemini-cli', 'generic', 'kiro-cli']);
   Object.values(adapters).forEach(a => { assert.strictEqual(typeof a.id, 'string'); assert.strictEqual(typeof a.poll, 'function'); });
 });
 
@@ -68,6 +68,22 @@ test('codex-cli: reports limits and rests when one is used up', async () => {
   assert.strictEqual(rest.state, 'resting');
   assert.strictEqual((await pollAgent({ adapter: 'codex-cli', options: { codexHome: home } }, { now })).limits.fiveHour.resetsAt.slice(0, 2), '20');
   assert.strictEqual(a.parseLimits('no limits here'), null);
+  fs.rmSync(home, { recursive: true });
+});
+
+test('gemini-cli: fresh session is working, quota error rests, stale is idle', async () => {
+  const home = tmp(), now = Date.now();
+  const file = path.join(home, '.gemini', 'tmp', 'proj', 'chats', 'session-1.json');
+  const session = (extra) => JSON.stringify({ messages: [{ type: 'user', content: 'Fix the tests' }, extra] });
+  write(file, session({ type: 'gemini', content: 'on it' }));
+  const a = adapters['gemini-cli'];
+  const fresh = await a.poll({ options: {} }, { now, home });
+  assert.strictEqual(fresh.state, 'working');
+  assert.strictEqual(fresh.task, 'Fix the tests');
+  write(file, session({ type: 'error', content: 'RESOURCE_EXHAUSTED: quota exceeded' }));
+  assert.strictEqual((await a.poll({ options: {} }, { now, home })).state, 'resting');
+  assert.strictEqual((await a.poll({ options: {} }, { now: now + 10 * 60e3, home })).state, 'idle');
+  assert.strictEqual((await a.poll({ options: { geminiHome: path.join(home, 'missing') } }, { now })).state, 'idle');
   fs.rmSync(home, { recursive: true });
 });
 

@@ -54,6 +54,7 @@ Return (all fields optional except `state`):
 | `claude-code` | `~/.claude/projects/**/*.jsonl` (newest transcript) | `projectsDir`, `activeSec` (45), `projectContains` |
 | `kiro-cli` | process list (`ps`), CPU of `kiro-cli` processes | `cpuThreshold` (4), `processPattern` |
 | `codex-cli` | `~/.codex/sessions/**/*.jsonl`, including 5-hour and weekly limits | `codexHome`, `activeSec` (60) |
+| `gemini-cli` | `~/.gemini/tmp/**/chats/*.json` (newest session); rests on a quota/rate-limit error | `geminiHome`, `activeSec` (60) |
 | `generic` | a JSON status file and/or HTTP push | `statusFile`, `ttlSec` (120) |
 | `demo` | nothing, makes up activity | `seed`, `scale` |
 
