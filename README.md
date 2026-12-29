@@ -99,7 +99,7 @@ The page also runs without any server (GitHub Pages, any static host): if `/api/
 | `name` | 1 to 32 characters (also gives the agent id: `"Custom bot"` → `custom-bot`) |
 | `kind` | `human`, `ghost` or `robot` (the look of the character) |
 | `color` | `#rrggbb`: shirt, desk panel and effects |
-| `adapter` | `claude-code`, `kiro-cli`, `codex-cli`, `generic`, `demo` |
+| `adapter` | `claude-code`, `kiro-cli`, `codex-cli`, `gemini-cli`, `generic`, `demo` |
 | `options` | adapter specific, see below |
 | `board.pollIntervalMs` | 500 to 60000, default 2000 |
 
@@ -116,6 +116,7 @@ The page also runs without any server (GitHub Pages, any static host): if `/api/
 | `claude-code` | newest transcript in `~/.claude/projects` was written to in the last 45 s; shows the last tool call; spots `git commit` / `git push` | not available locally |
 | `kiro-cli` | a `kiro-cli` process is using CPU | not available locally |
 | `codex-cli` | newest session log in `~/.codex/sessions`; reads 5-hour and weekly usage; sleeps at 100% | yes |
+| `gemini-cli` | newest session file in `~/.gemini/tmp`; sleeps on a quota error | not available locally |
 | `generic` | `POST /api/agents/<id>/status` or a JSON status file | whatever you send |
 | `demo` | made up | made up |
 

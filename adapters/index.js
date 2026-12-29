@@ -5,7 +5,7 @@
 const { normalize } = require('./util');
 
 const adapters = {};
-for (const name of ['claude-code', 'kiro-cli', 'codex-cli', 'generic', 'demo']) {
+for (const name of ['claude-code', 'kiro-cli', 'codex-cli', 'gemini', 'generic', 'demo']) {
   const a = require(`./${name}`);
   adapters[a.id] = a;
 }
